@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#1d1d1f"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d48b28" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#d48b28" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#g)"/>
+  <circle cx="600" cy="380" r="260" fill="url(#glow)"/>
+  <circle cx="600" cy="380" r="175" fill="none" stroke="#2f6e3d" stroke-width="2.5" stroke-opacity="0.45"/>
+  <circle cx="600" cy="380" r="135" fill="#2f6e3d" fill-opacity="0.18" stroke="#d48b28" stroke-width="1.5" stroke-opacity="0.5"/>
+  <circle cx="600" cy="380" r="72" fill="#d48b28" fill-opacity="0.24"/>
+  <text x="600" y="630" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="22" font-weight="600" letter-spacing="3" fill="#f5f5f7">BANANA LEAF BIRIYANI</text>
+  <text x="600" y="665" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="16" font-weight="400" fill="#a1a1a6">Seeraga Samba • Country Chicken</text>
+</svg>

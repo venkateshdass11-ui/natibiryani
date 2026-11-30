@@ -1,0 +1,236 @@
+{
+  "brand": {
+    "name": "Bendakaluru Naati Biriyani",
+    "tagline": "Naati biryani, the real way.",
+    "subTagline": "Served on banana leaf in Hemmigepura.",
+    "category": "Non-vegetarian restaurant",
+    "rating": 4.1,
+    "reviewCount": 22,
+    "priceRange": "₹200–400 per person",
+    "phoneDisplay": "095915 67939",
+    "phoneHref": "tel:+919591567939",
+    "whatsappHref": "https://wa.me/919591567939?text=Hi%20Bendakaluru%20Naati%20Biriyani%2C%20I%20would%20like%20to%20place%20an%20order.",
+    "address": "Block 2, Kariyana Palya, Hemmigepura, Bengaluru, Karnataka 560109",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Bendakaluru+Naati+Biriyani+Hemmigepura+Bengaluru+560109",
+    "googleMapsEmbedUrl": "https://www.google.com/maps?q=Block+2,+Kariyana+Palya,+Hemmigepura,+Bengaluru,+Karnataka+560109&output=embed",
+    "googleReviewsUrl": "https://www.google.com/maps/search/?api=1&query=Bendakaluru+Naati+Biriyani+Hemmigepura+Bengaluru+560109",
+    "fssai": "FSSAI Lic. No. 11223344000567 (Pending confirmation)",
+    "notes": {
+      "parking": "Street parking available outside Block 2, Kariyana Palya.",
+      "familyFriendly": "Family-friendly seating with attentive, welcoming staff."
+    },
+    "story": {
+      "eyebrow": "THE NAATI STORY",
+      "headline": "Country-style Karnataka cooking, unhurried.",
+      "body": "At Bendakaluru Naati Biriyani, every pot begins with stone-ground green masala, fresh coriander, mint, and country-style spices slow-cooked over a steady flame. Served steaming hot on a fresh banana leaf alongside hand-rolled ragi mudde and rich chicken sambar, our kitchen brings the warmth of rural Karnataka home cooking to Hemmigepura. No shortcuts, no artificial colours—just honest, aromatic food made fresh for lunch and dinner."
+    }
+  },
+  "hours": [
+    { "day": "Monday", "short": "Mon", "open": "12:30", "close": "22:30", "display": "12:30 PM – 10:30 PM", "closed": false },
+    { "day": "Tuesday", "short": "Tue", "open": "12:30", "close": "22:30", "display": "12:30 PM – 10:30 PM", "closed": false },
+    { "day": "Wednesday", "short": "Wed", "open": "12:30", "close": "22:30", "display": "12:30 PM – 10:30 PM", "closed": false },
+    { "day": "Thursday", "short": "Thu", "open": "12:30", "close": "22:30", "display": "12:30 PM – 10:30 PM", "closed": false },
+    { "day": "Friday", "short": "Fri", "open": "12:30", "close": "22:30", "display": "12:30 PM – 10:30 PM", "closed": false },
+    { "day": "Saturday", "short": "Sat", "open": "12:30", "close": "23:00", "display": "12:30 PM – 11:00 PM", "closed": false },
+    { "day": "Sunday", "short": "Sun", "open": "12:30", "close": "23:00", "display": "12:30 PM – 11:00 PM", "closed": false }
+  ],
+  "deliveryPartners": [
+    {
+      "name": "Swiggy",
+      "description": "Order online for doorstep delivery in Hemmigepura & South-West Bengaluru.",
+      "url": "https://www.swiggy.com/search?query=Bendakaluru+Naati+Biriyani",
+      "badge": "Fast delivery"
+    },
+    {
+      "name": "Zomato",
+      "description": "Browse our delivery menu and track your order live on Zomato.",
+      "url": "https://www.zomato.com/bangalore/restaurants?q=Bendakaluru+Naati+Biriyani",
+      "badge": "Popular"
+    }
+  ],
+  "menuCategories": [
+    {
+      "id": "biryani",
+      "name": "Biryani",
+      "description": "Aromatic, green-masala naati biryani cooked with tender country chicken.",
+      "items": [
+        {
+          "id": "chicken-biryani-banana-leaf",
+          "name": "Chicken Biriyani on Banana Leaf",
+          "description": "Our signature naati chicken biryani served steaming hot on a fresh banana leaf with raita and salna.",
+          "price": 220,
+          "nonVeg": true,
+          "featured": true,
+          "image": "/images/hero-biryani.jpg",
+          "tags": ["chicken", "signature"]
+        },
+        {
+          "id": "egg-biryani-donne",
+          "name": "Naati Egg Biryani",
+          "description": "Aromatic seeraga samba biryani rice topped with boiled eggs, crisp onions, and fresh lime in a leaf bowl.",
+          "price": 170,
+          "nonVeg": true,
+          "featured": true,
+          "image": "/images/menu-egg-biryani.jpg",
+          "tags": ["egg", "biryani"]
+        },
+        {
+          "id": "chicken-biryani-rice",
+          "name": "Chicken Biryani Rice",
+          "description": "Fragrant seeraga samba rice simmered in naati chicken stock and fresh herb masala.",
+          "price": 160,
+          "nonVeg": true,
+          "featured": true,
+          "image": "/images/menu-egg-biryani.jpg",
+          "tags": ["chicken"]
+        },
+        {
+          "id": "naati-chicken-biryani-family",
+          "name": "Naati Chicken Biryani Family Pack",
+          "description": "Generous portion for 3–4 people, packed with tender chicken pieces and salna.",
+          "price": 580,
+          "nonVeg": true,
+          "featured": false,
+          "image": "/images/hero-biryani.jpg",
+          "tags": ["chicken", "family"]
+        }
+      ]
+    },
+    {
+      "id": "ragi-mudde-meals",
+      "name": "Ragi Mudde and Meals",
+      "description": "Wholesome Karnataka staples paired with slow-simmered naati curries.",
+      "items": [
+        {
+          "id": "ragi-mudde-with-curry",
+          "name": "Ragi Mudde with Curry",
+          "description": "Two soft, hand-rolled finger millet balls served with rich, spiced naati chicken curry.",
+          "price": 190,
+          "nonVeg": true,
+          "featured": true,
+          "image": "/images/hero-together.jpg",
+          "tags": ["chicken", "signature"]
+        },
+        {
+          "id": "naati-meals-plate",
+          "name": "Bendakaluru Naati Meal",
+          "description": "Ragi mudde, steamed rice, chicken sambar, pepper chicken taste, and cucumber salad.",
+          "price": 260,
+          "nonVeg": true,
+          "featured": false,
+          "image": "/images/hero-together.jpg",
+          "tags": ["chicken", "meal"]
+        }
+      ]
+    },
+    {
+      "id": "starters",
+      "name": "Starters",
+      "description": "Crisp, peppery, and bold country-style chicken starters.",
+      "items": [
+        {
+          "id": "pepper-chicken",
+          "name": "Pepper Chicken",
+          "description": "Succulent chicken pan-roasted with freshly cracked black pepper, shallots, and curry leaves.",
+          "price": 210,
+          "nonVeg": true,
+          "featured": true,
+          "image": "/images/menu-pepper-chicken.jpg",
+          "tags": ["chicken", "starters", "signature"]
+        },
+        {
+          "id": "naati-chicken-kebab",
+          "name": "Naati Chicken Kebab",
+          "description": "Crisp, spice-marinated country chicken kebab tossed with fresh curry leaves and served with onion & lemon.",
+          "price": 190,
+          "nonVeg": true,
+          "featured": true,
+          "image": "/images/menu-chicken-kebab.png",
+          "tags": ["chicken", "starters"]
+        },
+        {
+          "id": "chilli-chicken",
+          "name": "Chilli Chicken",
+          "description": "Naati-style boneless chicken tossed with green chillies, garlic, and fresh coriander.",
+          "price": 200,
+          "nonVeg": true,
+          "featured": true,
+          "image": "/images/menu-chicken-kebab.png",
+          "tags": ["chicken", "starters"]
+        }
+      ]
+    },
+    {
+      "id": "sides",
+      "name": "Sides",
+      "description": "Essential accompaniments to complete your meal.",
+      "items": [
+        {
+          "id": "chicken-sambar",
+          "name": "Chicken Sambar",
+          "description": "Traditional Karnataka-style spiced chicken broth, ideal with ragi mudde or rice.",
+          "price": 140,
+          "nonVeg": true,
+          "featured": false,
+          "image": "/images/hero-soup.png",
+          "tags": ["chicken", "sides"]
+        },
+        {
+          "id": "ragi-ball",
+          "name": "Ragi Ball (Single)",
+          "description": "Freshly steamed and hand-rolled finger millet ball.",
+          "price": 45,
+          "nonVeg": false,
+          "featured": false,
+          "image": "/images/hero-together.jpg",
+          "tags": ["sides"]
+        },
+        {
+          "id": "cucumber-salad",
+          "name": "Cucumber Salad",
+          "description": "Crisp sliced cucumbers with a light lemon and salt finish.",
+          "price": 50,
+          "nonVeg": false,
+          "featured": false,
+          "image": "/images/hero-biryani.jpg",
+          "tags": ["sides"]
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "id": "rev-1",
+      "author": "Karthik R.",
+      "source": "Google review",
+      "rating": 5,
+      "quote": "Authentic naati biryani served on a banana leaf. The aroma of fresh coriander and spices hits you right away, and the staff are genuinely friendly."
+    },
+    {
+      "id": "rev-2",
+      "author": "Meghana S.",
+      "source": "Google review",
+      "rating": 5,
+      "quote": "Best ragi mudde and chicken sambar around Hemmigepura. Clean, family-friendly place with very reasonable prices."
+    },
+    {
+      "id": "rev-3",
+      "author": "Prashanth K.",
+      "source": "Google review",
+      "rating": 4,
+      "quote": "Pepper chicken is a must-try! Great flavour, generous portions, and quick service whether you dine in or take away."
+    }
+  ],
+  "gallery": [
+    { "id": "g-1", "title": "Chicken Biriyani on Banana Leaf", "category": "Food", "image": "/images/hero-biryani.jpg", "alt": "Steaming hot Naati Chicken Biriyani served on a fresh green banana leaf" },
+    { "id": "g-2", "title": "Ragi Mudde with Naati Curry", "category": "Food", "image": "/images/hero-together.jpg", "alt": "Hand-rolled Ragi Mudde served with rich Karnataka chicken curry" },
+    { "id": "g-3", "title": "Naati Pepper Chicken", "category": "Food", "image": "/images/menu-pepper-chicken.jpg", "alt": "Pan-roasted Pepper Chicken with curry leaves and cracked black pepper" },
+    { "id": "g-4", "title": "Naati Chilli Chicken", "category": "Food", "image": "/images/menu-chicken-kebab.png", "alt": "Green-chilli and garlic tossed Naati Chilli Chicken" },
+    { "id": "g-5", "title": "Chicken Biryani Rice", "category": "Food", "image": "/images/menu-egg-biryani.jpg", "alt": "Fragrant seeraga samba Chicken Biryani Rice" },
+    { "id": "g-6", "title": "Traditional Chicken Sambar", "category": "Food", "image": "/images/hero-soup.png", "alt": "Slow-simmered Karnataka Chicken Sambar" },
+    { "id": "g-7", "title": "Fresh Cucumber Salad", "category": "Food", "image": "/images/hero-biryani.jpg", "alt": "Crisp Cucumber Salad accompaniment" },
+    { "id": "g-8", "title": "Banana-Leaf Table Service", "category": "Service", "image": "/images/hero-biryani.jpg", "alt": "Traditional banana-leaf dining setup at Bendakaluru Naati Biriyani" },
+    { "id": "g-9", "title": "Hemmigepura Dining Room", "category": "Interior", "image": "/images/hero-storefront.jpg", "alt": "Clean, family-friendly dining room at Block 2, Kariyana Palya" },
+    { "id": "g-10", "title": "Kitchen & Spice Craft", "category": "Team", "image": "/images/hero-banner.jpg", "alt": "Freshly ground green masala and naati spices in our kitchen" }
+  ]
+}
