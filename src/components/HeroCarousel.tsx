@@ -44,48 +44,57 @@ export default function HeroCarousel() {
   const current = slides[active];
 
   return (
-    <section className="bg-white md:pt-4 md:pb-8 md:px-6">
-      <div className="mx-auto max-w-[1200px]">
-        {/* Mobile Full-Screen Video Hero */}
-        <div className="relative md:hidden w-screen h-[calc(100dvh-60px)] min-h-[560px] overflow-hidden bg-black">
-          <video
-            src="/videos/hero-mobile.mp4"
-            autoPlay
-            muted
-            loop
-            playsInline
-            className="absolute inset-0 h-full w-full object-cover"
-          />
-          <div
-            className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"
-            aria-hidden="true"
-          />
-          <div className="relative z-10 flex h-full flex-col justify-end p-6 pb-10 text-white">
-            <h1 className="text-[32px] font-extrabold leading-[1.1] tracking-tight drop-shadow">
-              Bendakaluru Naati Biriyani
-            </h1>
-            <p className="mt-2 text-[15px] text-white/85">
-              Served on banana leaf in Hemmigepura.
-            </p>
-            <div className="mt-5 grid grid-cols-2 gap-3">
-              <Link
-                href="/order"
-                className="rounded-lg bg-[var(--accent)] py-3 text-center text-[15px] font-bold text-white shadow-lg"
-              >
-                Order Now
-              </Link>
-              <Link
-                href="/menu"
-                className="rounded-lg bg-white py-3 text-center text-[15px] font-bold text-[#1f1f1f] shadow-lg"
-              >
-                View Menu
-              </Link>
-            </div>
+    <>
+      {/* ===== MOBILE: Full-screen Video Hero ===== */}
+      <section
+        className="block md:hidden fixed inset-0 top-[60px] z-0 bg-black"
+        style={{ height: "calc(100dvh - 60px)" }}
+      >
+        <video
+          src="/videos/hero-mobile.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"
+          aria-hidden="true"
+        />
+        <div className="absolute inset-x-0 bottom-0 z-10 p-6 pb-10 text-white">
+          <h1 className="text-[34px] font-extrabold leading-[1.1] tracking-tight drop-shadow-lg">
+            Bendakaluru<br />Naati Biriyani
+          </h1>
+          <p className="mt-2 text-[15px] text-white/85 drop-shadow">
+            Naati biryani, the real way. Served on banana leaf in Hemmigepura.
+          </p>
+          <div className="mt-5 grid grid-cols-2 gap-3">
+            <Link
+              href="/order"
+              className="rounded-lg bg-[var(--accent)] py-3.5 text-center text-[15px] font-bold text-white shadow-lg active:scale-[0.97] transition-transform"
+            >
+              Order Now
+            </Link>
+            <Link
+              href="/menu"
+              className="rounded-lg bg-white py-3.5 text-center text-[15px] font-bold text-[#1f1f1f] shadow-lg active:scale-[0.97] transition-transform"
+            >
+              View Menu
+            </Link>
           </div>
         </div>
+      </section>
+      {/* Spacer so content below the fixed hero is pushed down */}
+      <div
+        className="block md:hidden"
+        style={{ height: "calc(100dvh - 60px)" }}
+        aria-hidden="true"
+      />
 
-        {/* Desktop Image Carousel */}
-        <div className="hidden md:block">
+      {/* ===== DESKTOP: Image Carousel ===== */}
+      <section className="hidden md:block bg-white pt-4 pb-8 px-6">
+        <div className="mx-auto max-w-[1200px]">
           <Link
             href={current.href}
             className="block relative rounded-2xl overflow-hidden shadow-sm bg-[#f7f7f7]"
@@ -114,7 +123,7 @@ export default function HeroCarousel() {
             ))}
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }
