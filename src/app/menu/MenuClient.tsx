@@ -55,13 +55,28 @@ export default function MenuClient() {
     window.history.replaceState({}, "", url.toString());
   };
 
-  const handleUseLocation = () => {
+  const handleUseLocation = async () => {
     if (!navigator.geolocation) {
       setLocationMessage("Geolocation is not supported by your browser.");
       return;
     }
+
+    if (navigator.permissions) {
+      try {
+        const perm = await navigator.permissions.query({ name: "geolocation" });
+        if (perm.state === "denied") {
+          setLocationMessage(
+            "Location access is blocked in your browser. Click the lock/site-settings icon in the address bar to allow location, then try again."
+          );
+          return;
+        }
+      } catch {
+        // Ignore if permissions API is not supported for geolocation
+      }
+    }
+
     setLocating(true);
-    setLocationMessage("Detecting your nearest branch...");
+    setLocationMessage("Requesting location permission...");
     navigator.geolocation.getCurrentPosition(
       (pos) => {
         const { latitude, longitude } = pos.coords;
@@ -80,13 +95,19 @@ export default function MenuClient() {
           `Nearest branch: ${nearest.name} (${minKm.toFixed(1)} km away).`
         );
       },
-      () => {
+      (err) => {
         setLocating(false);
-        setLocationMessage(
-          "Unable to access location. Please choose a branch below."
-        );
+        if (err.code === err.PERMISSION_DENIED) {
+          setLocationMessage(
+            "Location permission was denied. Please allow location in your browser settings or select a branch above."
+          );
+        } else {
+          setLocationMessage(
+            "Unable to detect your location. Please select a branch above."
+          );
+        }
       },
-      { enableHighAccuracy: false, timeout: 8000 }
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
     );
   };
 
