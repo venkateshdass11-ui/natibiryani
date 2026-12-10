@@ -34,6 +34,34 @@
     { "day": "Saturday", "short": "Sat", "open": "12:30", "close": "23:00", "display": "12:30 PM – 11:00 PM", "closed": false },
     { "day": "Sunday", "short": "Sun", "open": "12:30", "close": "23:00", "display": "12:30 PM – 11:00 PM", "closed": false }
   ],
+  "branches": [
+    {
+      "id": "jp-nagar",
+      "name": "JP Nagar",
+      "pincode": "560078",
+      "serviceablePincodes": ["560078", "560076", "560041", "560011", "560070", "560109", "560068"],
+      "lat": 12.9063,
+      "lng": 77.5857,
+      "address": "JP Nagar 2nd Phase, Bengaluru, Karnataka 560078",
+      "phoneDisplay": "095915 67939",
+      "phoneHref": "tel:+919591567939",
+      "swiggyUrl": "https://www.swiggy.com/search?query=Bendakaluru+Naati+Biriyani+JP+Nagar",
+      "zomatoUrl": "https://www.zomato.com/bangalore/restaurants?q=Bendakaluru+Naati+Biriyani+JP+Nagar"
+    },
+    {
+      "id": "whitefield",
+      "name": "Whitefield",
+      "pincode": "560066",
+      "serviceablePincodes": ["560066", "560048", "560037", "560067", "560087", "560049"],
+      "lat": 12.9698,
+      "lng": 77.7500,
+      "address": "ITPL Main Road, Whitefield, Bengaluru, Karnataka 560066",
+      "phoneDisplay": "095915 67939",
+      "phoneHref": "tel:+919591567939",
+      "swiggyUrl": "https://www.swiggy.com/search?query=Bendakaluru+Naati+Biriyani+Whitefield",
+      "zomatoUrl": "https://www.zomato.com/bangalore/restaurants?q=Bendakaluru+Naati+Biriyani+Whitefield"
+    }
+  ],
   "deliveryPartners": [
     {
       "name": "Swiggy",

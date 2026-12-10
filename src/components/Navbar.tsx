@@ -8,7 +8,7 @@ import LiveStatusChip from "@/components/LiveStatusChip";
 
 const navLinks = [
   { label: "Home", href: "/" },
-  { label: "Menu", href: "/menu" },
+  { label: "Order Online", href: "/menu" },
   { label: "Gallery", href: "/#gallery" },
   { label: "Reviews", href: "/#reviews" },
   { label: "Visit", href: "/#visit" },

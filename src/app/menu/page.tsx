@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import MenuClient from "./MenuClient";
 
 export const metadata: Metadata = {
-  title: "Menu",
+  title: "Order Online",
   description:
-    "Full categorized menu for Bendakaluru Naati Biriyani — Chicken Biriyani on Banana Leaf, Ragi Mudde with Curry, Pepper Chicken, Chilli Chicken, and sides.",
+    "Order online from Bendakaluru Naati Biriyani — choose JP Nagar (560078) or Whitefield (560066) by location or pincode.",
 };
 
 export default function MenuPage() {
