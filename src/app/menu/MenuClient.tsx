@@ -47,6 +47,14 @@ export default function MenuClient() {
     }
   };
 
+  const clearBranch = () => {
+    setSelectedBranchId(null);
+    setLocationMessage("");
+    const url = new URL(window.location.href);
+    url.searchParams.delete("branch");
+    window.history.replaceState({}, "", url.toString());
+  };
+
   const handleUseLocation = () => {
     if (!navigator.geolocation) {
       setLocationMessage("Geolocation is not supported by your browser.");
@@ -75,7 +83,7 @@ export default function MenuClient() {
       () => {
         setLocating(false);
         setLocationMessage(
-          "Unable to access location. Please enter your pincode or choose a branch below."
+          "Unable to access location. Please choose a branch below."
         );
       },
       { enableHighAccuracy: false, timeout: 8000 }
@@ -97,113 +105,109 @@ export default function MenuClient() {
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
-  return (
-    <div className="bg-[var(--bg-alt)] min-h-screen pb-20">
-      {/* Header & Branch Selector */}
-      <section className="bg-white py-10 md:py-14 px-4 md:px-6 border-b border-black/[0.06]">
-        <div className="mx-auto max-w-[980px] text-center">
+  // 1. Before branch selection: show ONLY the branch selection interface
+  if (!activeBranch) {
+    return (
+      <div className="bg-[var(--bg-alt)] min-h-[calc(100vh-102px)] flex items-center justify-center px-4 py-12">
+        <div className="w-full max-w-[640px] rounded-2xl bg-white p-6 md:p-10 shadow-[0_6px_24px_rgba(0,0,0,0.06)] text-center">
           <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[var(--accent)] mb-2">
             ORDER ONLINE
           </p>
-          <h1 className="text-[36px] md:text-[48px] font-bold leading-[1.1] tracking-[-0.015em] text-[var(--text)]">
-            Order Online
+          <h1 className="text-[32px] md:text-[40px] font-bold leading-[1.1] tracking-[-0.015em] text-[var(--text)]">
+            Choose Your Branch
           </h1>
-          <p className="mt-2 text-[17px] text-[var(--text-muted)]">
-            Select your branch by location, pincode, or manual choice.
+          <p className="mt-2 text-[15px] text-[var(--text-muted)]">
+            Select a branch or use your location to view the menu.
           </p>
 
-          {/* Branch Controls Card */}
-          <div className="mt-7 rounded-2xl bg-[var(--bg-alt)] p-5 md:p-6 text-left">
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-              {/* 1. Manual Branch Toggle */}
-              <div className="md:col-span-8">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)] mb-2">
-                  Select Branch
-                </p>
-                <div className="grid grid-cols-2 gap-2">
-                  {branches.map((b) => (
-                    <button
-                      key={b.id}
-                      type="button"
-                      onClick={() =>
-                        selectBranch(b.id, `Selected ${b.name} (${b.pincode}) branch.`)
-                      }
-                      className={`rounded-lg px-3 py-2.5 text-[14px] font-semibold transition-colors ${
-                        activeBranch?.id === b.id
-                          ? "bg-[var(--accent)] text-white shadow-sm"
-                          : "bg-white text-[var(--text)] hover:bg-black/5"
-                      }`}
-                    >
-                      {b.name} ({b.pincode})
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* 2. Use My Location */}
-              <div className="md:col-span-4">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)] mb-2">
-                  Auto-Detect
-                </p>
-                <button
-                  type="button"
-                  onClick={handleUseLocation}
-                  disabled={locating}
-                  className="w-full rounded-lg bg-white border border-black/15 px-3 py-2.5 text-[14px] font-semibold text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors disabled:opacity-60"
-                >
-                  {locating ? "Locating..." : "Use My Location"}
-                </button>
-              </div>
-            </div>
-
-            {locationMessage && (
-              <p className="mt-3 text-[13px] font-medium text-[var(--accent)]">
-                {locationMessage}
-              </p>
-            )}
-
-            {/* Active Branch Info Bar */}
-            {activeBranch && (
-              <div className="mt-4 pt-4 border-t border-black/[0.08] text-[13px]">
-                <span className="font-bold text-[var(--text)]">
-                  {activeBranch.name} Branch
-                </span>{" "}
-                <span className="text-[var(--text-muted)]">
-                  · {activeBranch.address}
+          <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {branches.map((b) => (
+              <button
+                key={b.id}
+                type="button"
+                onClick={() =>
+                  selectBranch(b.id, `Selected ${b.name} (${b.pincode}) branch.`)
+                }
+                className="rounded-xl border border-black/10 bg-[var(--bg-alt)] p-4 text-left hover:border-[var(--accent)] hover:bg-white transition-all"
+              >
+                <span className="block text-[17px] font-bold text-[var(--text)]">
+                  {b.name}
                 </span>
-              </div>
-            )}
+                <span className="block text-[13px] text-[var(--text-muted)] mt-0.5">
+                  Pincode: {b.pincode}
+                </span>
+              </button>
+            ))}
           </div>
 
-          {/* Search (only shown after branch is selected) */}
-          {activeBranch && (
-            <div className="mt-6 max-w-[420px] mx-auto">
-              <label htmlFor="menu-search" className="sr-only">
-                Search menu items
-              </label>
-              <input
-                id="menu-search"
-                type="search"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search biryani, ragi mudde, pepper chicken..."
-                className="w-full rounded-full bg-[var(--bg-alt)] px-5 py-2.5 text-[14px] text-[var(--text)] placeholder:text-[var(--text-muted)] border border-black/[0.08] focus:outline-none focus:border-[var(--accent)]"
-              />
-            </div>
+          <div className="mt-5">
+            <button
+              type="button"
+              onClick={handleUseLocation}
+              disabled={locating}
+              className="w-full rounded-xl bg-[var(--accent)] py-3 text-[14px] font-semibold text-white hover:bg-[var(--accent-hover)] transition-colors disabled:opacity-60"
+            >
+              {locating ? "Detecting Nearest Branch..." : "Use My Location"}
+            </button>
+          </div>
+
+          {locationMessage && (
+            <p className="mt-3 text-[13px] font-medium text-[var(--accent)]">
+              {locationMessage}
+            </p>
           )}
         </div>
-      </section>
+      </div>
+    );
+  }
 
-      {!activeBranch ? (
-        <div className="mx-auto max-w-[980px] px-4 md:px-6 py-16 text-center">
-          <p className="text-[17px] font-medium text-[var(--text-muted)]">
-            Please select <strong>JP Nagar (560078)</strong> or{" "}
-            <strong>Whitefield (560066)</strong> above, or click{" "}
-            <strong>Use My Location</strong> to view the menu.
-          </p>
+  // 2. After branch selection: branch selector wipes out, menu shows with upper-right branch switcher
+  return (
+    <div className="bg-[var(--bg-alt)] min-h-screen pb-20">
+      {/* Header with upper-right Branch Switcher */}
+      <section className="bg-white py-8 md:py-10 px-4 md:px-6 border-b border-black/[0.06]">
+        <div className="mx-auto max-w-[1140px]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[var(--accent)] mb-1">
+                ORDER ONLINE
+              </p>
+              <h1 className="text-[32px] md:text-[40px] font-bold leading-[1.1] tracking-[-0.015em] text-[var(--text)]">
+                Order Online
+              </h1>
+              <p className="mt-1 text-[14px] text-[var(--text-muted)]">
+                {activeBranch.name} Branch · {activeBranch.address}
+              </p>
+            </div>
+
+            {/* Upper-Right Corner Branch Switcher Button */}
+            <div className="flex items-center gap-2 self-start sm:self-center">
+              <button
+                type="button"
+                onClick={clearBranch}
+                className="rounded-lg border border-black/15 bg-[var(--bg-alt)] px-4 py-2 text-[13px] font-semibold text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+              >
+                {activeBranch.name} ({activeBranch.pincode}) · Change Branch
+              </button>
+            </div>
+          </div>
+
+          {/* Search */}
+          <div className="mt-6 max-w-[420px]">
+            <label htmlFor="menu-search" className="sr-only">
+              Search menu items
+            </label>
+            <input
+              id="menu-search"
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search biryani, ragi mudde, pepper chicken..."
+              className="w-full rounded-full bg-[var(--bg-alt)] px-5 py-2.5 text-[14px] text-[var(--text)] placeholder:text-[var(--text-muted)] border border-black/[0.08] focus:outline-none focus:border-[var(--accent)]"
+            />
+          </div>
         </div>
-      ) : (
-        <>
+      </section>
 
       {/* Sticky Category Tabs */}
       <div className="sticky top-[60px] md:top-[102px] z-30 bg-white/95 backdrop-blur-md border-b border-black/[0.08]">
@@ -303,8 +307,6 @@ export default function MenuClient() {
           );
         })}
       </div>
-        </>
-      )}
     </div>
   );
 }
