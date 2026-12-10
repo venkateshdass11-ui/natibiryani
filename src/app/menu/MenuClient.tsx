@@ -20,8 +20,7 @@ function haversineKm(lat1: number, lon1: number, lat2: number, lon2: number): nu
 
 export default function MenuClient() {
   const { menuCategories, branches } = restaurantData;
-  const [selectedBranchId, setSelectedBranchId] = useState<string>(branches[0].id);
-  const [pincode, setPincode] = useState("");
+  const [selectedBranchId, setSelectedBranchId] = useState<string | null>(null);
   const [locationMessage, setLocationMessage] = useState<string>("");
   const [locating, setLocating] = useState(false);
 
@@ -32,10 +31,8 @@ export default function MenuClient() {
     trackEvent("menu_view");
     const params = new URLSearchParams(window.location.search);
     const urlBranch = params.get("branch");
-    const savedBranch = localStorage.getItem("selectedBranchId");
-    const initial = urlBranch || savedBranch;
-    if (initial && branches.some((b) => b.id === initial)) {
-      setSelectedBranchId(initial);
+    if (urlBranch && branches.some((b) => b.id === urlBranch)) {
+      setSelectedBranchId(urlBranch);
     }
   }, [branches]);
 
@@ -47,28 +44,6 @@ export default function MenuClient() {
     window.history.replaceState({}, "", url.toString());
     if (message !== undefined) {
       setLocationMessage(message);
-    }
-  };
-
-  const handlePincodeSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const cleaned = pincode.trim();
-    if (!/^\d{6}$/.test(cleaned)) {
-      setLocationMessage("Please enter a valid 6-digit Bengaluru pincode.");
-      return;
-    }
-    const matched = branches.find((b) =>
-      b.serviceablePincodes.includes(cleaned)
-    );
-    if (matched) {
-      selectBranch(
-        matched.id,
-        `Pincode ${cleaned} → Directed to ${matched.name} (${matched.pincode}) branch.`
-      );
-    } else {
-      setLocationMessage(
-        `Pincode ${cleaned} is outside our quick-match list. Please select JP Nagar (560078) or Whitefield (560066) manually.`
-      );
     }
   };
 
@@ -107,8 +82,9 @@ export default function MenuClient() {
     );
   };
 
-  const activeBranch =
-    branches.find((b) => b.id === selectedBranchId) || branches[0];
+  const activeBranch = selectedBranchId
+    ? branches.find((b) => b.id === selectedBranchId) || null
+    : null;
 
   const scrollToCategory = (id: string) => {
     setActiveCategory(id);
@@ -140,7 +116,7 @@ export default function MenuClient() {
           <div className="mt-7 rounded-2xl bg-[var(--bg-alt)] p-5 md:p-6 text-left">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
               {/* 1. Manual Branch Toggle */}
-              <div className="md:col-span-5">
+              <div className="md:col-span-8">
                 <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)] mb-2">
                   Select Branch
                 </p>
@@ -152,8 +128,8 @@ export default function MenuClient() {
                       onClick={() =>
                         selectBranch(b.id, `Selected ${b.name} (${b.pincode}) branch.`)
                       }
-                      className={`rounded-lg px-3 py-2 text-[13px] font-semibold transition-colors ${
-                        activeBranch.id === b.id
+                      className={`rounded-lg px-3 py-2.5 text-[14px] font-semibold transition-colors ${
+                        activeBranch?.id === b.id
                           ? "bg-[var(--accent)] text-white shadow-sm"
                           : "bg-white text-[var(--text)] hover:bg-black/5"
                       }`}
@@ -164,36 +140,8 @@ export default function MenuClient() {
                 </div>
               </div>
 
-              {/* 2. Pincode Input */}
-              <form onSubmit={handlePincodeSubmit} className="md:col-span-4">
-                <label
-                  htmlFor="pincode-input"
-                  className="block text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)] mb-2"
-                >
-                  Or Enter Pincode
-                </label>
-                <div className="flex gap-2">
-                  <input
-                    id="pincode-input"
-                    type="text"
-                    inputMode="numeric"
-                    maxLength={6}
-                    value={pincode}
-                    onChange={(e) => setPincode(e.target.value)}
-                    placeholder="e.g. 560078 or 560066"
-                    className="w-full rounded-lg bg-white px-3 py-2 text-[13px] text-[var(--text)] border border-black/10 focus:outline-none focus:border-[var(--accent)]"
-                  />
-                  <button
-                    type="submit"
-                    className="shrink-0 rounded-lg bg-[#1f1f1f] px-3.5 py-2 text-[13px] font-semibold text-white hover:bg-black transition-colors"
-                  >
-                    Go
-                  </button>
-                </div>
-              </form>
-
-              {/* 3. Use My Location */}
-              <div className="md:col-span-3">
+              {/* 2. Use My Location */}
+              <div className="md:col-span-4">
                 <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)] mb-2">
                   Auto-Detect
                 </p>
@@ -201,7 +149,7 @@ export default function MenuClient() {
                   type="button"
                   onClick={handleUseLocation}
                   disabled={locating}
-                  className="w-full rounded-lg bg-white border border-black/15 px-3 py-2 text-[13px] font-semibold text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors disabled:opacity-60"
+                  className="w-full rounded-lg bg-white border border-black/15 px-3 py-2.5 text-[14px] font-semibold text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors disabled:opacity-60"
                 >
                   {locating ? "Locating..." : "Use My Location"}
                 </button>
@@ -215,58 +163,73 @@ export default function MenuClient() {
             )}
 
             {/* Active Branch Info Bar */}
-            <div className="mt-4 pt-4 border-t border-black/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="text-[13px]">
-                <span className="font-bold text-[var(--text)]">
-                  {activeBranch.name} Branch
-                </span>{" "}
-                <span className="text-[var(--text-muted)]">
-                  · {activeBranch.address}
-                </span>
+            {activeBranch && (
+              <div className="mt-4 pt-4 border-t border-black/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="text-[13px]">
+                  <span className="font-bold text-[var(--text)]">
+                    {activeBranch.name} Branch
+                  </span>{" "}
+                  <span className="text-[var(--text-muted)]">
+                    · {activeBranch.address}
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <a
+                    href={activeBranch.swiggyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-lg bg-[var(--accent)] px-3.5 py-1.5 text-[12px] font-semibold text-white hover:bg-[var(--accent-hover)] transition-colors"
+                  >
+                    Swiggy
+                  </a>
+                  <a
+                    href={activeBranch.zomatoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-lg bg-[#1f1f1f] px-3.5 py-1.5 text-[12px] font-semibold text-white hover:bg-black transition-colors"
+                  >
+                    Zomato
+                  </a>
+                  <a
+                    href={activeBranch.phoneHref}
+                    className="rounded-lg bg-white px-3.5 py-1.5 text-[12px] font-semibold text-[var(--text)] border border-black/10 hover:bg-black/5 transition-colors"
+                  >
+                    Call {activeBranch.phoneDisplay}
+                  </a>
+                </div>
               </div>
-              <div className="flex flex-wrap items-center gap-2">
-                <a
-                  href={activeBranch.swiggyUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-lg bg-[var(--accent)] px-3.5 py-1.5 text-[12px] font-semibold text-white hover:bg-[var(--accent-hover)] transition-colors"
-                >
-                  Swiggy
-                </a>
-                <a
-                  href={activeBranch.zomatoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-lg bg-[#1f1f1f] px-3.5 py-1.5 text-[12px] font-semibold text-white hover:bg-black transition-colors"
-                >
-                  Zomato
-                </a>
-                <a
-                  href={activeBranch.phoneHref}
-                  className="rounded-lg bg-white px-3.5 py-1.5 text-[12px] font-semibold text-[var(--text)] border border-black/10 hover:bg-black/5 transition-colors"
-                >
-                  Call {activeBranch.phoneDisplay}
-                </a>
-              </div>
-            </div>
+            )}
           </div>
 
-          {/* Search */}
-          <div className="mt-6 max-w-[420px] mx-auto">
-            <label htmlFor="menu-search" className="sr-only">
-              Search menu items
-            </label>
-            <input
-              id="menu-search"
-              type="search"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search biryani, ragi mudde, pepper chicken..."
-              className="w-full rounded-full bg-[var(--bg-alt)] px-5 py-2.5 text-[14px] text-[var(--text)] placeholder:text-[var(--text-muted)] border border-black/[0.08] focus:outline-none focus:border-[var(--accent)]"
-            />
-          </div>
+          {/* Search (only shown after branch is selected) */}
+          {activeBranch && (
+            <div className="mt-6 max-w-[420px] mx-auto">
+              <label htmlFor="menu-search" className="sr-only">
+                Search menu items
+              </label>
+              <input
+                id="menu-search"
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search biryani, ragi mudde, pepper chicken..."
+                className="w-full rounded-full bg-[var(--bg-alt)] px-5 py-2.5 text-[14px] text-[var(--text)] placeholder:text-[var(--text-muted)] border border-black/[0.08] focus:outline-none focus:border-[var(--accent)]"
+              />
+            </div>
+          )}
         </div>
       </section>
+
+      {!activeBranch ? (
+        <div className="mx-auto max-w-[980px] px-4 md:px-6 py-16 text-center">
+          <p className="text-[17px] font-medium text-[var(--text-muted)]">
+            Please select <strong>JP Nagar (560078)</strong> or{" "}
+            <strong>Whitefield (560066)</strong> above, or click{" "}
+            <strong>Use My Location</strong> to view the menu.
+          </p>
+        </div>
+      ) : (
+        <>
 
       {/* Sticky Category Tabs */}
       <div className="sticky top-[60px] md:top-[102px] z-30 bg-white/95 backdrop-blur-md border-b border-black/[0.08]">
@@ -366,6 +329,8 @@ export default function MenuClient() {
           );
         })}
       </div>
+        </>
+      )}
     </div>
   );
 }
