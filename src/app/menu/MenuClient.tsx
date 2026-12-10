@@ -164,39 +164,13 @@ export default function MenuClient() {
 
             {/* Active Branch Info Bar */}
             {activeBranch && (
-              <div className="mt-4 pt-4 border-t border-black/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div className="text-[13px]">
-                  <span className="font-bold text-[var(--text)]">
-                    {activeBranch.name} Branch
-                  </span>{" "}
-                  <span className="text-[var(--text-muted)]">
-                    · {activeBranch.address}
-                  </span>
-                </div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <a
-                    href={activeBranch.swiggyUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rounded-lg bg-[var(--accent)] px-3.5 py-1.5 text-[12px] font-semibold text-white hover:bg-[var(--accent-hover)] transition-colors"
-                  >
-                    Swiggy
-                  </a>
-                  <a
-                    href={activeBranch.zomatoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rounded-lg bg-[#1f1f1f] px-3.5 py-1.5 text-[12px] font-semibold text-white hover:bg-black transition-colors"
-                  >
-                    Zomato
-                  </a>
-                  <a
-                    href={activeBranch.phoneHref}
-                    className="rounded-lg bg-white px-3.5 py-1.5 text-[12px] font-semibold text-[var(--text)] border border-black/10 hover:bg-black/5 transition-colors"
-                  >
-                    Call {activeBranch.phoneDisplay}
-                  </a>
-                </div>
+              <div className="mt-4 pt-4 border-t border-black/[0.08] text-[13px]">
+                <span className="font-bold text-[var(--text)]">
+                  {activeBranch.name} Branch
+                </span>{" "}
+                <span className="text-[var(--text-muted)]">
+                  · {activeBranch.address}
+                </span>
               </div>
             )}
           </div>
